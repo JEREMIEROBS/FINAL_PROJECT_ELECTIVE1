@@ -1,230 +1,77 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-        <meta name="description" content="MarSU Students Management" />
-        <meta name="author" content="Marinduque State University" />
-        <title>Students - MarSu Admin</title>
-        <link href="../css/style.min.css" rel="stylesheet" />
-        <link href="../css/styles.css" rel="stylesheet" />
-        <link rel="stylesheet" href="../css/bootstrap-icons.css">
-        <script src="../js/all.js" crossorigin="anonymous"></script>
-        <style>
-            :root {
-                --apple-green: #4CAF50;
-                --apple-green-dark: #388E3C;
-            }
-            
-            .sb-topnav {
-                background-color: var(--apple-green) !important;
-            }
-            .btn-primary {
-                background-color: var(--apple-green);
-                border-color: var(--apple-green);
-            }
-            .btn-primary:hover {
-                background-color: var(--apple-green-dark);
-                border-color: var(--apple-green-dark);
-            }
-            .card {
-                border: none;
-                box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
-            }
-            .action-buttons .btn {
-                padding: 0.25rem 0.5rem;
-                font-size: 0.875rem;
-            }
-            .breadcrumb {
-                margin-bottom: 1rem;
-            }
-            .student-img {
-                width: 32px;
-                height: 32px;
-                border-radius: 50%;
-                object-fit: cover;
-            }
-        </style>
-    </head>
+    <?php
+        // Include authentication protection
+        require_once __DIR__ . '/middleware/ProtectAuth.php';
+        include 'template/header.php';
+    ?>
+    
     <body class="sb-nav-fixed">
-        <nav class="sb-topnav navbar navbar-expand navbar-dark">
-            <!-- Navbar Brand-->
-            <a class="navbar-brand ps-3" href="../index.html">
-                <img src="../assets/img/MARSU LOGO.png" alt="MSU Logo" height="40" class="me-2">
-                MarSu Admin
-            </a>
-            <!-- Sidebar Toggle-->
-            <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" href="#!">
-                <i class="fas fa-bars"></i>
-            </button>
-            <!-- Navbar Search-->
-            <form class="d-none d-md-inline-block form-inline ms-auto me-0 me-md-3 my-2 my-md-0">
-                <div class="input-group">
-                    <input class="form-control" type="text" placeholder="Search for..." aria-label="Search for..." aria-describedby="btnNavbarSearch" />
-                    <button class="btn btn-primary" id="btnNavbarSearch" type="button"><i class="fas fa-search"></i></button>
-                </div>
-            </form>
-            <!-- Navbar-->
-            <ul class="navbar-nav ms-auto ms-md-0 me-3 me-lg-4">
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        <i class="fas fa-user fa-fw"></i>
-                    </a>
-                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
-                        <li><a class="dropdown-item" href="#!">Profile Settings</a></li>
-                        <li><a class="dropdown-item" href="#!">Activity Log</a></li>
-                        <li><hr class="dropdown-divider" /></li>
-                        <li><a class="dropdown-item" href="../index.html">Logout</a></li>
-                    </ul>
-                </li>
-            </ul>
-        </nav>
+
+        <?php include 'template/header_navigation.php'; ?>
+
         <div id="layoutSidenav">
-            <div id="layoutSidenav_nav">
-                <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
-                    <div class="sb-sidenav-menu">
-                        <div class="nav">
-                            <div class="sb-sidenav-menu-heading">Main</div>
-                            <a class="nav-link" href="dashboard.html">
-                                <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
-                                Dashboard
-                            </a>
-                            <div class="sb-sidenav-menu-heading">Academic</div>
-                            <a class="nav-link active" href="students.html">
-                                <div class="sb-nav-link-icon"><i class="fas fa-graduation-cap"></i></div>
-                                Students
-                            </a>
-                            <a class="nav-link" href="faculty.html">
-                                <div class="sb-nav-link-icon"><i class="fas fa-chalkboard-teacher"></i></div>
-                                Faculty
-                            </a>
-                            <a class="nav-link" href="courses.html">
-                                <div class="sb-nav-link-icon"><i class="fas fa-book"></i></div>
-                                Courses
-                            </a>
-                             <div class="sb-sidenav-menu-heading">Learning</div>
-                            <a class="nav-link active" href="javascript-guide.html">
-                                <div class="sb-nav-link-icon"><i class="fab fa-js"></i></div>
-                                JavaScript Guide
-                            </a>
-                             <a class="nav-link active" href="javascript-playground.html">
-                                <div class="sb-nav-link-icon"><i class="fas fa-code"></i></div>
-                                JavaScript Playground
-                            </a>
-                        </div>
-                    </div>
-                    <div class="sb-sidenav-footer">
-                        <div class="small">Logged in as:</div>
-                        Administrator
-                    </div>
-                </nav>
-            </div>
+            <?php include 'template/sidebar_navigation.php'; ?>
+            <!--CONTENT OF THE PAGE -->
             <div id="layoutSidenav_content">
-                <main>
-                    <div class="page-header">
-                        <div class="container-fluid px-4">
-                            <div class="row align-items-center">
-                                <div class="col-sm-6">
-                                    <h1 class="mt-4">Students</h1>
-                                    <ol class="breadcrumb mb-4">
-                                        <li class="breadcrumb-item"><a href="dashboard.html">Dashboard</a></li>
-                                        <li class="breadcrumb-item active">Students</li>
-                                    </ol>
-                                </div>
-                                <div class="col-sm-6 text-end">
-                                    <button type="button" class="btn btn-primary">
-                                        <i class="fas fa-plus"></i> Add New Student
-                                    </button>
-                                </div>
+
+                <!-- CONTENT HERE -->
+                 <main>
+                    <div class="container-fluid px-4">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h1 class="mt-4">Student</h1>
+                                <ol class="breadcrumb mb-4">
+                                    <li class="breadcrumb-item"><a href="dashboard.html">Dashboard</a></li>
+                                    <li class="breadcrumb-item active">Faculty</li>
+                                </ol>
+                            </div>
+                            <div>
+                                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createStudentModal">
+                                    <i class="fas fa-plus"></i> Add New Student
+                                </button>
                             </div>
                         </div>
-                    </div>
-                   
-                    <div class="container-fluid px-4">
                         <div class="card mb-4">
                             <div class="card-header d-flex justify-content-between align-items-center">
                                 <div>
-                                    <i class="fas fa-graduation-cap me-1"></i>
+                                    <i class="fas fa-user-graduate me-1"></i>
                                     Student List
                                 </div>
                             </div>
                             <div class="card-body">
-                                <table id="studentsTable" class="table table-bordered">
+                                <table id="table" class="table table-bordered">
                                     <thead>
                                         <tr>
                                             <th>Student ID</th>
-                                            <th>Name</th>
-                                            <th>Course</th>
-                                            <th>Year Level</th>
-                                            <th>Contact</th>
-                                            <th>Status</th>
-                                            <th>Actions</th>
+                                            <th>First Name</th>
+                                            <th>Last Name</th>
+                                            <th>Birthdate</th>
+                                            <th>Gender</th>
+                                            <th>Address</th>
+                                            <th>Contact Number</th>
+                                            <th>Email</th>
+                                            <th>Action</th>
                                         </tr>
                                     </thead>
                                     <tbody>
+                                
                                         <tr>
-                                            <td>2025-0001</td>
+                                            <td>STU004</td>
+                                            <td>Sarah</td>
+                                            <td>Johnson</td>
+                                            <td>1995-04-12</td>
+                                            <td>Female</td>
+                                            <td>123 Main St, Springfield</td>
+                                            <td>+1-555-1234</td>
+                                            <td>sarah.johnson@msu.edu</td>
                                             <td>
-                                                <img src="https://randomuser.me/api/portraits/men/11.jpg" alt="Student" class="student-img me-2">
-                                                Juan Dela Cruz
-                                            </td>
-                                            <td>BS Computer Science</td>
-                                            <td>3rd Year</td>
-                                            <td>juan.delacruz@student.msu.edu</td>
-                                            <td><span class="badge bg-success">Enrolled</span></td>
-                                            <td class="action-buttons">
-                                                <button class="btn btn-primary btn-sm"><i class="fas fa-edit"></i></button>
-                                                <button class="btn btn-info btn-sm"><i class="fas fa-eye"></i></button>
-                                                <button class="btn btn-danger btn-sm"><i class="fas fa-trash"></i></button>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>2025-0002</td>
-                                            <td>
-                                                <img src="https://randomuser.me/api/portraits/women/11.jpg" alt="Student" class="student-img me-2">
-                                                Maria Santos
-                                            </td>
-                                            <td>BS Information Technology</td>
-                                            <td>2nd Year</td>
-                                            <td>maria.santos@student.msu.edu</td>
-                                            <td><span class="badge bg-success">Enrolled</span></td>
-                                            <td class="action-buttons">
-                                                <button class="btn btn-primary btn-sm"><i class="fas fa-edit"></i></button>
-                                                <button class="btn btn-info btn-sm"><i class="fas fa-eye"></i></button>
-                                                <button class="btn btn-danger btn-sm"><i class="fas fa-trash"></i></button>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>2025-0003</td>
-                                            <td>
-                                                <img src="https://randomuser.me/api/portraits/men/12.jpg" alt="Student" class="student-img me-2">
-                                                Pedro Reyes
-                                            </td>
-                                            <td>BS Computer Science</td>
-                                            <td>4th Year</td>
-                                            <td>pedro.reyes@student.msu.edu</td>
-                                            <td><span class="badge bg-warning text-dark">Pending</span></td>
-                                            <td class="action-buttons">
-                                                <button class="btn btn-primary btn-sm"><i class="fas fa-edit"></i></button>
-                                                <button class="btn btn-info btn-sm"><i class="fas fa-eye"></i></button>
-                                                <button class="btn btn-danger btn-sm"><i class="fas fa-trash"></i></button>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>2025-0004</td>
-                                            <td>
-                                                <img src="https://randomuser.me/api/portraits/women/12.jpg" alt="Student" class="student-img me-2">
-                                                Ana Gonzales
-                                            </td>
-                                            <td>BS Information Technology</td>
-                                            <td>1st Year</td>
-                                            <td>ana.gonzales@student.msu.edu</td>
-                                            <td><span class="badge bg-success">Enrolled</span></td>
-                                            <td class="action-buttons">
-                                                <button class="btn btn-primary btn-sm"><i class="fas fa-edit"></i></button>
-                                                <button class="btn btn-info btn-sm"><i class="fas fa-eye"></i></button>
-                                                <button class="btn btn-danger btn-sm"><i class="fas fa-trash"></i></button>
+                                                <button class="btn btn-sm btn-warning me-1" data-bs-toggle="modal" data-bs-target="#updateStudentModal">
+                                                    <i class="fas fa-edit"></i> Edit
+                                                </button>
+                                                <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#deleteStudentModal">
+                                                    <i class="fas fa-trash-alt"></i> Delete
+                                                </button>
                                             </td>
                                         </tr>
                                     </tbody>
@@ -233,30 +80,165 @@
                         </div>
                     </div>
                 </main>
-                <footer class="py-4 bg-light mt-auto">
-                    <div class="container-fluid px-4">
-                        <div class="d-flex align-items-center justify-content-between small">
-                            <div class="text-muted">Copyright &copy; Marinduque State University 2025</div>
-                            <div>
-                                <a href="#">Privacy Policy</a>
-                                &middot;
-                                <a href="#">Terms &amp; Conditions</a>
-                            </div>
-                        </div>
-                    </div>
-                </footer>
+                <!-- END CONTENT-->
+                <?php include 'template/footer.php'; ?>
             </div>
         </div>
-        <script src="../js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
-        <script src="../js/scripts.js"></script>
-        <script src="../js/simple-datatables.min.js" crossorigin="anonymous"></script>
-        <script>
-            window.addEventListener('DOMContentLoaded', event => {
-                const datatablesSimple = document.getElementById('studentsTable');
-                if (datatablesSimple) {
-                    new simpleDatatables.DataTable(datatablesSimple);
-                }
-            });
-        </script>
+
+        <!-- Create Student Modal -->
+        <div class="modal fade" id="createStudentModal" tabindex="-1" aria-labelledby="createStudentModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="createStudentModalLabel"><i class="fas fa-user-plus me-2"></i>Create New Student</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <form id="createStudentForm">
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="first_name" class="form-label">First Name <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="first_name" name="first_name" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="last_name" class="form-label">Last Name <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="last_name" name="last_name" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="birthdate" class="form-label">Birthdate <span class="text-danger">*</span></label>
+                                    <input type="date" class="form-control" id="birthdate" name="birthdate" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="gender" class="form-label">Gender <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="gender" name="gender" required>
+                                        <option value="">Select Gender</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="address" class="form-label">Address <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="address" name="address" required>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="contact_number" class="form-label">Contact Number <span class="text-danger">*</span></label>
+                                    <input type="tel" class="form-control" id="contact_number" name="contact_number" placeholder="+1-555-1234" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+                                    <input type="email" class="form-control" id="email" name="email" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            <button type="submit" class="btn btn-primary"><i class="fas fa-save me-2"></i>Create Student</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Update Student Modal -->
+        <div class="modal fade" id="updateStudentModal" tabindex="-1" aria-labelledby="updateStudentModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="updateStudentModalLabel"><i class="fas fa-user-edit me-2"></i>Update Student</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <form id="updateStudentForm">
+                        <div class="modal-body">
+                            <input type="hidden" id="student_id" name="student_id">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="first_name_edit" class="form-label">First Name <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="first_name_edit" name="first_name" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="last_name_edit" class="form-label">Last Name <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="last_name_edit" name="last_name" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="birthdate_edit" class="form-label">Birthdate <span class="text-danger">*</span></label>
+                                    <input type="date" class="form-control" id="birthdate_edit" name="birthdate" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="gender_edit" class="form-label">Gender <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="gender_edit" name="gender" required>
+                                        <option value="">Select Gender</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="address_edit" class="form-label">Address <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="address_edit" name="address" required>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="contact_number_edit" class="form-label">Contact Number <span class="text-danger">*</span></label>
+                                    <input type="tel" class="form-control" id="contact_number_edit" name="contact_number" placeholder="+1-555-1234" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="email_edit" class="form-label">Email <span class="text-danger">*</span></label>
+                                    <input type="email" class="form-control" id="email_edit" name="email" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            <button type="submit" class="btn btn-primary"><i class="fas fa-save me-2"></i>Update Student</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Delete Student Modal -->
+        <div class="modal fade" id="deleteStudentModal" tabindex="-1" aria-labelledby="deleteStudentModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header bg-danger text-white">
+                        <h5 class="modal-title text-white" id="deleteStudentModalLabel"><i class="fas fa-exclamation-triangle me-2"></i>Delete Student</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <form id="deleteStudentForm">
+                        <div class="modal-body">
+                            <input type="hidden" id="delete_student_id" name="student_id">
+                            <div class="alert alert-warning" role="alert">
+                                <i class="fas fa-exclamation-circle me-2"></i>
+                                <strong>Warning!</strong> This action cannot be undone. Are you sure you want to delete this student?
+                            </div>
+                            <div class="mb-3">
+                                <label for="delete_student_name" class="form-label">Student to Delete:</label>
+                                <input type="text" class="form-control" id="delete_student_name" disabled>
+                            </div>
+                            <div class="mb-3">
+                                <label for="confirm_delete_student" class="form-label">Type the student's full name to confirm: <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="confirm_delete_student" name="confirm_delete" placeholder="Type full name here" required>
+                                <small class="text-muted">This is to prevent accidental deletion.</small>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                            <button type="submit" class="btn btn-danger"><i class="fas fa-trash-alt me-2"></i>Delete Student</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Logout Modal -->
+        <?php include 'template/script.php'; ?>
     </body>
 </html>

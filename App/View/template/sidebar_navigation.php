@@ -12,13 +12,22 @@
                     <div class="sb-nav-link-icon"><i class="fas fa-graduation-cap"></i></div>
                     Students
                 </a>
-                <a class="nav-link" href="faculty_.php">
-                    <div class="sb-nav-link-icon"><i class="fas fa-chalkboard-teacher"></i></div>
-                    Faculty
+                <a class="nav-link" href="enrollment.php">
+                    <div class="sb-nav-link-icon"><i class="fas fa-graduation-cap"></i></div>
+                    Enrollment
                 </a>
+                <div class="sb-sidenav-menu-heading">Maintenance</div>
                 <a class="nav-link" href="courses.php">
                     <div class="sb-nav-link-icon"><i class="fas fa-book"></i></div>
                     Courses
+                </a>
+                <a class="nav-link" href="department.php">
+                    <div class="sb-nav-link-icon"><i class="fas fa-building"></i></div>
+                    Department
+                </a>
+                <a class="nav-link" href="user.php">
+                    <div class="sb-nav-link-icon"><i class="fas fa-user"></i></div>
+                    User
                 </a>
                 
                 

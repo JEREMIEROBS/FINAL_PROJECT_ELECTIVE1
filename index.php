@@ -1,5 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
+<?php
+    // Include authentication config
+    require_once __DIR__ . '/App/Config/Auth.php';
+    
+    // Check if already logged in
+    if (isAuthenticated()) {
+        header('Location: App/View/index.php');
+        exit();
+    }
+    
+    // Get any error or success messages
+    $error_message = getErrorMessage();
+    $success_message = getSuccessMessage();
+?>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -207,7 +221,7 @@
             <div class="modal-dialog modal-sm">
                 <div class="modal-content">
                     <div class="modal-header" id="modal-logout">
-                        <h5 class="modal-title" id="logoutModalLabel">Confirm Logout</h5>
+                        <h5 class="modal-title text-white" id="logoutModalLabel">Confirm Logout</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
@@ -778,7 +792,7 @@
         });
 
         // Form validation and submission
-        document.getElementById('loginForm').addEventListener('submit', function(e) {
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
             e.preventDefault();
             const form = e.target;
             const submitBtn = form.querySelector('button[type="submit"]');
@@ -796,9 +810,21 @@
             submitBtn.disabled = true;
             submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Signing in...';
             
-            // Simulate API call delay
-            setTimeout(() => {
-                if (username === 'admin' && password === 'admin123') {
+            try {
+                const response = await fetch('App/Controller/LoginController.php?action=login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        username: username,
+                        password: password
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
                     submitBtn.innerHTML = '<span class="me-2"><i class="bi bi-check-circle-fill"></i> Success!</span>';
                     submitBtn.classList.remove('btn-primary');
                     submitBtn.classList.add('btn-success');
@@ -822,13 +848,34 @@
                         alert.className = 'alert alert-danger alert-dismissible fade show mt-3';
                         alert.innerHTML = `
                             <i class="bi bi-exclamation-triangle-fill me-2"></i>
-                            Invalid credentials. Please try again.
+                            ${result.message}
                             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                         `;
                         form.appendChild(alert);
                     }, 1500);
                 }
-            }, 1500);
+            } catch (error) {
+                console.error('Error:', error);
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('btn-primary');
+                submitBtn.classList.add('btn-danger');
+                submitBtn.innerHTML = '<span class="me-2"><i class="bi bi-exclamation-circle-fill"></i> Network Error</span>';
+                
+                setTimeout(() => {
+                    submitBtn.classList.remove('btn-danger');
+                    submitBtn.classList.add('btn-primary');
+                    submitBtn.innerHTML = '<span class="me-2">Sign In</span><i class="bi bi-arrow-right"></i>';
+                    
+                    const alert = document.createElement('div');
+                    alert.className = 'alert alert-danger alert-dismissible fade show mt-3';
+                    alert.innerHTML = `
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        Failed to connect to server. Please try again.
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    `;
+                    form.appendChild(alert);
+                }, 1500);
+            }
         });
 
         // Modal animation enhancements
