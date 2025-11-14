@@ -804,7 +804,7 @@
                     submitBtn.classList.add('btn-success');
                     
                     setTimeout(() => {
-                        window.location.href = 'admin/dashboard.html';
+                        window.location.href = 'App/View/index.php';
                     }, 1000);
                 } else {
                     submitBtn.innerHTML = '<span class="me-2"><i class="bi bi-exclamation-circle-fill"></i> Login Failed</span>';
