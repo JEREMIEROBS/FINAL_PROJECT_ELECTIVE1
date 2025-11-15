@@ -32,8 +32,8 @@ $roleId = getCurrentUserRole();
             <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
                 <li><span class="dropdown-item-text"><small class="text-muted">Logged in as:</small><br><strong><?php echo htmlspecialchars($currentUser); ?></strong></span></li>
                 <li><hr class="dropdown-divider" /></li>
-                <li><a class="dropdown-item" href="#!">Profile Settings</a></li>
-                <li><a class="dropdown-item" href="#!">Activity Log</a></li>
+                <li><a class="dropdown-item" href="profilesetting.php">Profile Settings</a></li>
+                <li><a class="dropdown-item" href="activitylog.php">Activity Log</a></li>
                 <li><hr class="dropdown-divider" /></li>
                 <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#logoutModal"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
             </ul>
