@@ -113,12 +113,13 @@ function isUserActive() {
  * Get base URL for redirects
  */
 function getBaseUrl() {
+    /** @var array $_SERVER */
     $protocol = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http';
-    $host = $_SERVER['HTTP_HOST'];
-    $path = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
+    $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
+    $path = rtrim(dirname($_SERVER['SCRIPT_NAME'] ?? ''), '/\\');
     
     // If we're in a subdirectory, go up to project root
-    if (strpos($_SERVER['SCRIPT_NAME'], '/App/') !== false) {
+    if (strpos($_SERVER['SCRIPT_NAME'] ?? '', '/App/') !== false) {
         $path = dirname(dirname($path));
     }
     
