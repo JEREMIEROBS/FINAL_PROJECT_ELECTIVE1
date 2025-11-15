@@ -7,41 +7,46 @@
                     <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
                     Dashboard
                 </a>
-                <div class="sb-sidenav-menu-heading">Academic</div>
-                <a class="nav-link" href="students.php">
-                    <div class="sb-nav-link-icon"><i class="fas fa-graduation-cap"></i></div>
-                    Students
-                </a>
-                <a class="nav-link" href="enrollment.php">
-                    <div class="sb-nav-link-icon"><i class="fas fa-graduation-cap"></i></div>
-                    Enrollment
-                </a>
-                <div class="sb-sidenav-menu-heading">Maintenance</div>
-                <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseMaintenance" aria-expanded="false" aria-controls="collapseMaintenance">
-                    <div class="sb-nav-link-icon"><i class="fas fa-wrench"></i></div>
-                    Maintenance
-                    <div class="sb-sidenav-collapse-arrow"><i class="fas fa-chevron-down"></i></div>
-                </a>
-                <div class="collapse" id="collapseMaintenance" data-bs-parent="#sidenavAccordion">
-                    <nav class="sb-sidenav-menu-nested nav">
-                        <a class="nav-link" href="courses.php">
-                            <div class="sb-nav-link-icon"><i class="fas fa-book"></i></div>
-                            Courses
-                        </a>
-                        <a class="nav-link" href="department.php">
-                            <div class="sb-nav-link-icon"><i class="fas fa-building"></i></div>
-                            Department
-                        </a>
-                        <a class="nav-link" href="user.php">
-                            <div class="sb-nav-link-icon"><i class="fas fa-user"></i></div>
-                            User
-                        </a>
-                        <a class="nav-link" href="role.php">
-                            <div class="sb-nav-link-icon"><i class="fas fa-user"></i></div>
-                            Role
-                        </a>
-                    </nav>
-                </div>
+                <?php if($roleId == 1 || $roleId == 2): ?>
+                    <div class="sb-sidenav-menu-heading">Academic</div>
+                    <a class="nav-link" href="students.php">
+                        <div class="sb-nav-link-icon"><i class="fas fa-graduation-cap"></i></div>
+                        Students
+                    </a>
+                    <a class="nav-link" href="enrollment.php">
+                        <div class="sb-nav-link-icon"><i class="fas fa-graduation-cap"></i></div>
+                        Enrollment
+                    </a>
+                <?php endif; ?>
+
+                <?php if($roleId == 1): ?>
+                    <div class="sb-sidenav-menu-heading">Maintenance</div>
+                    <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseMaintenance" aria-expanded="false" aria-controls="collapseMaintenance">
+                        <div class="sb-nav-link-icon"><i class="fas fa-wrench"></i></div>
+                        Maintenance
+                        <div class="sb-sidenav-collapse-arrow"><i class="fas fa-chevron-down"></i></div>
+                    </a>
+                    <div class="collapse" id="collapseMaintenance" data-bs-parent="#sidenavAccordion">
+                        <nav class="sb-sidenav-menu-nested nav">
+                            <a class="nav-link" href="courses.php">
+                                <div class="sb-nav-link-icon"><i class="fas fa-book"></i></div>
+                                Courses
+                            </a>
+                            <a class="nav-link" href="department.php">
+                                <div class="sb-nav-link-icon"><i class="fas fa-building"></i></div>
+                                Department
+                            </a>
+                            <a class="nav-link" href="user.php">
+                                <div class="sb-nav-link-icon"><i class="fas fa-user"></i></div>
+                                User
+                            </a>
+                            <a class="nav-link" href="role.php">
+                                <div class="sb-nav-link-icon"><i class="fas fa-user"></i></div>
+                                Role
+                            </a>
+                        </nav>
+                    </div>
+                <?php endif; ?>
                 
                 
                 
@@ -49,7 +54,7 @@
         </div>
         <div class="sb-sidenav-footer">
             <div class="small">Logged in as:</div>
-            Administrator
+            <?php echo htmlspecialchars($currentUsername); ?>
         </div>
     </nav>
 </div>

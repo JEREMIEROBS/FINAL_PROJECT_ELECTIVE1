@@ -15,18 +15,9 @@
             <!--CONTENT OF THE PAGE -->
             <div id="layoutSidenav_content">
 
-
-
-            
-            
                 <!-- CONTENT HERE -->
                  <?php include 'template/dashboard.php'; ?>   
                 <!-- END CONTENT-->
-
-
-
-
-
 
                 <?php include 'template/footer.php'; ?>
             </div>

@@ -3,6 +3,10 @@
     <?php
         // Include authentication protection
         require_once __DIR__ . '/middleware/ProtectAuth.php';
+        
+        // Include RBAC protection (Admin and Staff)
+        require_once __DIR__ . '/middleware/RBACProtect.php';
+        
         include 'template/header.php';
     ?>
     

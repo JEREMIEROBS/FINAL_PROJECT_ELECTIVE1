@@ -3,6 +3,10 @@
     <?php
         // Include authentication protection
         require_once __DIR__ . '/middleware/ProtectAuth.php';
+        
+        // Include RBAC protection (Admin only)
+        require_once __DIR__ . '/middleware/RBACProtect.php';
+
         include 'template/header.php';
         require_once __DIR__ . '/../Model/User.php';
         require_once __DIR__ . '/../Model/Role.php';

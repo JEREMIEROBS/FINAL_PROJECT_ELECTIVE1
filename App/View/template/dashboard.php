@@ -1,6 +1,6 @@
 <main>
     <div class="container-fluid px-4">
-        <h1 class="mt-4">Welcome Administrator</h1>
+        <h1 class="mt-4">Welcome <i><?php echo $currentUser; ?></i></h1>
         <ol class="breadcrumb mb-4">
             <li class="breadcrumb-item active"><i class="fas fa-tachometer-alt"></i>Dashboard / Overview</li>
         </ol>
