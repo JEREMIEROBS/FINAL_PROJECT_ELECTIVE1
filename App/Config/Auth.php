@@ -23,6 +23,33 @@ if (isset($_SESSION['last_activity']) && (time() - $_SESSION['last_activity']) >
     }
 }
 
+// Check if authenticated user's status is still active in database
+if (isAuthenticated()) {
+    $user_id = getCurrentUserId();
+    $user_status = getCurrentUserStatus();
+    
+    // If user status is inactive, logout immediately
+    if ($user_status !== 'active') {
+        session_unset();
+        session_destroy();
+        
+        if (ini_get("session.use_cookies")) {
+            $params = session_get_cookie_params();
+            setcookie(session_name(), '', time() - 42000,
+                $params["path"], $params["domain"],
+                $params["secure"], $params["httponly"]
+            );
+        }
+        
+        // Only redirect if we're not already on the login page
+        if (basename($_SERVER['PHP_SELF']) !== 'index.php') {
+            $_SESSION['error_message'] = 'Your account has been deactivated. Please contact the administrator.';
+            header('Location: ' . getBaseUrl() . '/index.php?logout=deactivated');
+            exit();
+        }
+    }
+}
+
 // Update last activity time
 $_SESSION['last_activity'] = time();
 
@@ -62,10 +89,40 @@ function getCurrentUserFullName() {
 }
 
 /**
+ * Get current logged-in user status
+ */
+function getCurrentUserStatus() {
+    return isset($_SESSION['status']) ? $_SESSION['status'] : null;
+}
+
+/**
  * Check if user has specific role
  */
 function hasRole($roleId) {
     return isset($_SESSION['role_id']) && $_SESSION['role_id'] == $roleId;
+}
+
+/**
+ * Check if user is active
+ */
+function isUserActive() {
+    return getCurrentUserStatus() === 'active';
+}
+
+/**
+ * Get base URL for redirects
+ */
+function getBaseUrl() {
+    $protocol = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http';
+    $host = $_SERVER['HTTP_HOST'];
+    $path = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
+    
+    // If we're in a subdirectory, go up to project root
+    if (strpos($_SERVER['SCRIPT_NAME'], '/App/') !== false) {
+        $path = dirname(dirname($path));
+    }
+    
+    return $protocol . '://' . $host . $path;
 }
 
 /**

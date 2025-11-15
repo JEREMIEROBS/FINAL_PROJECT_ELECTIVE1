@@ -100,16 +100,12 @@
                     <form id="createDepartmentForm">
                         <div class="modal-body">
                             <div class="mb-3">
+                                <label for="department_id" class="form-label">Department ID <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="department_id" name="department_id" placeholder="e.g., D001" required>
+                            </div>
+                            <div class="mb-3">
                                 <label for="department_name" class="form-label">Department Name <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="department_name" name="department_name" required>
-                            </div>
-                            <div class="mb-3">
-                                <label for="department_code" class="form-label">Department Code</label>
-                                <input type="text" class="form-control" id="department_code" name="department_code" placeholder="e.g., CICS" maxlength="10">
-                            </div>
-                            <div class="mb-3">
-                                <label for="department_description" class="form-label">Description</label>
-                                <textarea class="form-control" id="department_description" name="description" rows="3" placeholder="Department description (optional)"></textarea>
                             </div>
                         </div>
                         <div class="modal-footer">
@@ -131,18 +127,14 @@
                     </div>
                     <form id="updateDepartmentForm">
                         <div class="modal-body">
-                            <input type="hidden" id="department_id" name="department_id">
+                            <input type="hidden" id="department_id_edit" name="department_id">
+                            <div class="mb-3">
+                                <label for="department_id_display" class="form-label">Department ID</label>
+                                <input type="text" class="form-control" id="department_id_display" disabled>
+                            </div>
                             <div class="mb-3">
                                 <label for="department_name_edit" class="form-label">Department Name <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="department_name_edit" name="department_name" required>
-                            </div>
-                            <div class="mb-3">
-                                <label for="department_code_edit" class="form-label">Department Code</label>
-                                <input type="text" class="form-control" id="department_code_edit" name="department_code" placeholder="e.g., CICS" maxlength="10">
-                            </div>
-                            <div class="mb-3">
-                                <label for="department_description_edit" class="form-label">Description</label>
-                                <textarea class="form-control" id="department_description_edit" name="description" rows="3" placeholder="Department description (optional)"></textarea>
                             </div>
                         </div>
                         <div class="modal-footer">
@@ -204,16 +196,25 @@
             document.getElementById('createDepartmentForm').addEventListener('submit', async function(e) {
                 e.preventDefault();
 
+                const departmentId = document.getElementById('department_id').value.trim();
                 const departmentName = document.getElementById('department_name').value.trim();
-                const departmentCode = document.getElementById('department_code').value.trim();
-                const description = document.getElementById('department_description').value.trim();
 
                 // Validation
+                if (!departmentId) {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Validation Error',
+                        text: 'Please enter a Department ID.',
+                        confirmButtonColor: '#6ec207'
+                    });
+                    return;
+                }
+
                 if (!departmentName) {
                     Swal.fire({
                         icon: 'warning',
                         title: 'Validation Error',
-                        text: 'Please enter a department name.',
+                        text: 'Please enter a Department Name.',
                         confirmButtonColor: '#6ec207'
                     });
                     return;
@@ -232,9 +233,8 @@
                             'Content-Type': 'application/json'
                         },
                         body: JSON.stringify({
-                            department_name: departmentName,
-                            department_code: departmentCode,
-                            description: description
+                            department_id: departmentId,
+                            department_name: departmentName
                         })
                     });
 
@@ -269,7 +269,6 @@
 
                         if (result.message.includes('already exists')) {
                             errorTitle = 'Duplicate Entry';
-                            errorMessage = 'A department with this name already exists. Please use a different name.';
                         }
 
                         Swal.fire({
@@ -300,7 +299,7 @@
             document.getElementById('updateDepartmentForm').addEventListener('submit', async function(e) {
                 e.preventDefault();
 
-                const departmentId = document.getElementById('department_id').value;
+                const departmentId = document.getElementById('department_id_edit').value;
                 const departmentName = document.getElementById('department_name_edit').value.trim();
 
                 if (!departmentId) {
@@ -463,7 +462,8 @@
                     const departmentId = row.querySelector('td:first-child').textContent;
                     const departmentName = row.querySelector('td:nth-child(2)').textContent;
 
-                    document.getElementById('department_id').value = departmentId;
+                    document.getElementById('department_id_edit').value = departmentId;
+                    document.getElementById('department_id_display').value = departmentId;
                     document.getElementById('department_name_edit').value = departmentName;
                 }
 

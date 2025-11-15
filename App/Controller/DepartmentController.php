@@ -27,17 +27,21 @@ class DepartmentController {
         $data = json_decode(file_get_contents("php://input"), true);
 
         // Validate required fields
+        if (!isset($data['department_id']) || empty(trim($data['department_id']))) {
+            $this->sendResponse(false, 'Department ID is required', null, 400);
+            return;
+        }
+
         if (!isset($data['department_name']) || empty(trim($data['department_name']))) {
             $this->sendResponse(false, 'Department name is required', null, 400);
             return;
         }
 
+        $department_id = trim($data['department_id']);
         $department_name = trim($data['department_name']);
-        $department_code = isset($data['department_code']) ? trim($data['department_code']) : null;
-        $description = isset($data['description']) ? trim($data['description']) : null;
 
         // Call model to create department
-        $result = $this->departmentModel->create($department_name, $department_code, $description);
+        $result = $this->departmentModel->create($department_id, $department_name);
 
         // Send response
         $this->sendResponse(

@@ -25,9 +25,14 @@
                     <div class="sb-nav-link-icon"><i class="fas fa-building"></i></div>
                     Department
                 </a>
+                
                 <a class="nav-link" href="user.php">
                     <div class="sb-nav-link-icon"><i class="fas fa-user"></i></div>
                     User
+                </a>
+                <a class="nav-link" href="role.php">
+                    <div class="sb-nav-link-icon"><i class="fas fa-user"></i></div>
+                    Role
                 </a>
                 
                 

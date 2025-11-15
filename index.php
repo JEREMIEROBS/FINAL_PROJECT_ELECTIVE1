@@ -242,6 +242,24 @@
         </div>
     <!--THIS IS THE END OF MODAL-->
 
+    <!-- Alert Messages Container -->
+    <div class="container-fluid pt-5" style="margin-top: 80px;">
+        <?php if ($error_message): ?>
+            <div class="alert alert-danger alert-dismissible fade show mx-auto" role="alert" style="max-width: 600px;">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                <strong>Error:</strong> <?php echo htmlspecialchars($error_message); ?>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        <?php endif; ?>
+        
+        <?php if ($success_message): ?>
+            <div class="alert alert-success alert-dismissible fade show mx-auto" role="alert" style="max-width: 600px;">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                <strong>Success:</strong> <?php echo htmlspecialchars($success_message); ?>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        <?php endif; ?>
+    </div>
 
     <!-- Hero Section -->
     <section class="hero-section main">
@@ -843,11 +861,14 @@
                         submitBtn.classList.add('btn-primary');
                         submitBtn.innerHTML = '<span class="me-2">Sign In</span><i class="bi bi-arrow-right"></i>';
                         
-                        // Show error message
+                        // Show error message with appropriate styling
+                        const alertType = response.status === 403 ? 'alert-warning' : 'alert-danger';
+                        const alertIcon = response.status === 403 ? 'exclamation-triangle-fill' : 'exclamation-triangle-fill';
+                        
                         const alert = document.createElement('div');
-                        alert.className = 'alert alert-danger alert-dismissible fade show mt-3';
+                        alert.className = `alert ${alertType} alert-dismissible fade show mt-3`;
                         alert.innerHTML = `
-                            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                            <i class="bi bi-${alertIcon} me-2"></i>
                             ${result.message}
                             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                         `;

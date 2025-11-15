@@ -51,6 +51,12 @@ class LoginController {
             return;
         }
 
+        // Check if user is active
+        if ($user['status'] !== 'active') {
+            $this->sendResponse(false, 'Your account has been deactivated. Please contact the administrator.', null, 403);
+            return;
+        }
+
         // Verify password
         if (!$this->userModel->verifyPassword($password, $user['password_hash'])) {
             $this->sendResponse(false, 'Invalid username or password', null, 401);
@@ -63,6 +69,7 @@ class LoginController {
         $_SESSION['fullname'] = $user['fullname'];
         $_SESSION['email'] = $user['email'];
         $_SESSION['role_id'] = $user['role_id'];
+        $_SESSION['status'] = $user['status'];
         $_SESSION['login_time'] = time();
 
         // Log user activity
@@ -76,7 +83,8 @@ class LoginController {
             'user_id' => $user['user_id'],
             'username' => $user['username'],
             'fullname' => $user['fullname'],
-            'role' => $role_name
+            'role' => $role_name,
+            'status' => $user['status']
         ], 200);
     }
 
