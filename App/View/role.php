@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
     <?php 
-        // Include authentication and RBAC protection
+        // Include authentication protection
         require_once __DIR__ . '/middleware/ProtectAuth.php';
-        require_once __DIR__ . '/middleware/RBACProtect.php';
         
         include 'template/header.php';
         require_once __DIR__ . '/../Model/Role.php';
-        require_once __DIR__ . '/../Config/RBAC.php';
         
         // Initialize Role model
         $roleModel = new Role();
