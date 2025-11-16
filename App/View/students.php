@@ -131,7 +131,7 @@
                             <div class="row">
                                 <div class="col-md-6 mb-3">
                                     <label for="contact_number" class="form-label">Contact Number <span class="text-danger">*</span></label>
-                                    <input type="tel" class="form-control" id="contact_number" name="contact_number" placeholder="+1-555-1234" required>
+                                    <input type="tel" class="form-control" id="contact_number" name="contact_number" placeholder="e.g 09XXXXXXXXX" required>
                                 </div>
                                 <div class="col-md-6 mb-3">
                                     <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
@@ -191,7 +191,7 @@
                             <div class="row">
                                 <div class="col-md-6 mb-3">
                                     <label for="contact_number_edit" class="form-label">Contact Number <span class="text-danger">*</span></label>
-                                    <input type="tel" class="form-control" id="contact_number_edit" name="contact_number" placeholder="+1-555-1234" required>
+                                    <input type="tel" class="form-control" id="contact_number_edit" name="contact_number" placeholder="e.g 09XXXXXXXXX" required>
                                 </div>
                                 <div class="col-md-6 mb-3">
                                     <label for="email_edit" class="form-label">Email <span class="text-danger">*</span></label>

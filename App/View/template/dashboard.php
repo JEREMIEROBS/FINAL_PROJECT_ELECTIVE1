@@ -14,69 +14,69 @@
                             </div>
                             <div>
                                 <div class="small">Total Students</div>
-                                <h4 class="mb-0">5,248</h4>
+                                <h4 class="mb-0"><?php echo $dashboardModel->getCountStudent(); ?></h4>
                             </div>
                         </div>
                     </div>
                     <div class="card-footer d-flex align-items-center justify-content-between">
-                        <a class="small text-white stretched-link" href="#">View Details</a>
+                        <a class="small text-white stretched-link" href="students.php">View Details</a>
                         <div class="small text-white"><i class="fas fa-angle-right"></i></div>
                     </div>
                 </div>
             </div>
             <div class="col-xl-3 col-md-6">
-                <div class="card bg-success text-white mb-4">
+                <div class="card bg-primary text-white mb-4">
                     <div class="card-body">
                         <div class="d-flex align-items-center">
                             <div class="me-3">
                                 <i class="fas fa-chalkboard-teacher fa-2x"></i>
                             </div>
                             <div>
-                                <div class="small">Total Faculty</div>
-                                <h4 class="mb-0">245</h4>
+                                <div class="small">Total Courses</div>
+                                <h4 class="mb-0"><?php echo $dashboardModel->getCountCourse(); ?></h4>
                             </div>
                         </div>
                     </div>
                     <div class="card-footer d-flex align-items-center justify-content-between">
-                        <a class="small text-white stretched-link" href="#">View Details</a>
+                        <a class="small text-white stretched-link" href="courses.php">View Details</a>
                         <div class="small text-white"><i class="fas fa-angle-right"></i></div>
                     </div>
                 </div>
             </div>
             <div class="col-xl-3 col-md-6">
-                <div class="card bg-info text-white mb-4">
+                <div class="card bg-primary text-white mb-4">
                     <div class="card-body">
                         <div class="d-flex align-items-center">
                             <div class="me-3">
                                 <i class="fas fa-book fa-2x"></i>
                             </div>
                             <div>
-                                <div class="small">Active Courses</div>
-                                <h4 class="mb-0">32</h4>
+                                <div class="small">Total Department</div>
+                                <h4 class="mb-0"><?php echo $dashboardModel->getCountDepartment(); ?></h4>
                             </div>
                         </div>
                     </div>
                     <div class="card-footer d-flex align-items-center justify-content-between">
-                        <a class="small text-white stretched-link" href="#">View Details</a>
+                        <a class="small text-white stretched-link" href="department.php">View Details</a>
                         <div class="small text-white"><i class="fas fa-angle-right"></i></div>
                     </div>
                 </div>
             </div>
             <div class="col-xl-3 col-md-6">
-                <div class="card bg-warning text-white mb-4">
+                <div class="card bg-primary text-white mb-4">
                     <div class="card-body">
                         <div class="d-flex align-items-center">
                             <div class="me-3">
                                 <i class="fas fa-calendar fa-2x"></i>
                             </div>
                             <div>
-                                <div class="small">Upcoming Events</div>
-                                <h4 class="mb-0">8</h4>
+                                <div class="small">Total Users</div>
+                                <h4 class="mb-0"><?php echo $dashboardModel->getCountUser(); ?></h4>
                             </div>
                         </div>
                     </div>
                     <div class="card-footer d-flex align-items-center justify-content-between">
-                        <a class="small text-white stretched-link" href="#">View Details</a>
+                        <a class="small text-white stretched-link" href="user.php">View Details</a>
                         <div class="small text-white"><i class="fas fa-angle-right"></i></div>
                     </div>
                 </div>

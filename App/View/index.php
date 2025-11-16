@@ -4,6 +4,10 @@
         // Include authentication protection
         require_once __DIR__ . '/middleware/ProtectAuth.php';
         include 'template/header.php';
+        //FUNCTION TO GET ALL THE FUNCTIONS CREATED IN DASHBOARD MODEL
+        require_once __DIR__ . '/../Model/dashboard.php';
+        $dashboardModel = new Dashboard();
+
     ?>
     
     <body class="sb-nav-fixed">
