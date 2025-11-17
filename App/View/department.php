@@ -57,7 +57,6 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                
                                         <?php if ($departments && count($departments) > 0): ?>
                                             <?php foreach ($departments as $dept): ?>
                                                 <tr>
@@ -294,6 +293,14 @@
                     submitBtn.innerHTML = originalText;
                 }
             });
+
+
+
+
+
+
+
+            
 
             /**
              * Update Department Form Submission

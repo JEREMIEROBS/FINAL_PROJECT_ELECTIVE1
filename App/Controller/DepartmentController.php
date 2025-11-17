@@ -158,6 +158,12 @@ class DepartmentController {
     }
 }
 
+
+
+
+
+
+
 // Handle API requests
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = isset($_GET['action']) ? $_GET['action'] : '';
